@@ -28,8 +28,9 @@ nav{display:flex;gap:.2rem;overflow-x:auto;margin-left:auto;scrollbar-width:none
 nav a{padding:.35rem .7rem;border-radius:99px;text-decoration:none;font-size:.9rem;color:var(--muted);white-space:nowrap}
 nav a:hover{color:var(--ink)}nav a.on{background:var(--tea);color:var(--on)}
 #prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--amber);width:0}
+a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-.ic{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;flex:none}
+.ic{display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;flex:none}
 .btn{display:inline-block;padding:.75rem 1.2rem;border-radius:8px;border:1.5px solid var(--tea);background:var(--tea);color:var(--on);font-weight:600;text-decoration:none}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn:hover{filter:brightness(1.1)}
@@ -61,6 +62,49 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sty{border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;font-size:.92rem;transition:background .3s,border-color .3s}
 .sty p{margin:0;color:var(--muted)}
 .sty.top{background:var(--soft);border-color:var(--amber)}
+/* visual polish */
+h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--amber);margin-top:.8rem}
+section:nth-of-type(even){background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.hero{position:relative;background:radial-gradient(620px circle at var(--mx,78%) var(--my,22%),color-mix(in srgb,var(--amber) 20%,transparent),transparent 65%)}
+.hgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:2.5rem;align-items:center}
+.scope{padding:1.4rem 1.4rem 1.1rem}.scope h3{margin-bottom:.9rem}
+.lad{list-style:none;margin:0 0 .6rem;padding:0;position:relative}
+.lad li:not(:last-child)::before{content:"";position:absolute;left:11px;top:26px;bottom:-13px;width:2px;background:var(--line);transition:background .5s}
+.lad li.done::before{background:var(--tea)}
+.lad li{position:relative}
+.rung{display:grid;grid-template-columns:24px 1fr;gap:.8rem;width:100%;text-align:left;background:none;border:0;padding:.55rem 0;align-items:start}
+.dot{display:block;width:12px;height:12px;margin:5px 0 0 6px;border-radius:50%;background:var(--surface);border:2px solid var(--line);position:relative;z-index:1;transition:transform .3s,background .3s,border-color .3s,box-shadow .3s}
+.lad .done .dot{background:var(--tea);border-color:var(--tea)}
+.rung[aria-pressed=true] .dot{background:var(--amber);border-color:var(--amber);transform:scale(1.3);box-shadow:0 0 0 5px color-mix(in srgb,var(--amber) 22%,transparent)}
+.rt{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem .6rem}
+.rt b{font:700 1rem 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.mx{font-size:.78rem;background:var(--soft);padding:.05rem .6rem;border-radius:5px;white-space:nowrap}
+.rung small{display:block;color:var(--muted);font-size:.82rem}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.more>span{display:block;min-height:0;overflow:hidden;color:var(--muted);font-size:.9rem}
+.rung[aria-pressed=true] .more{grid-template-rows:1fr}.rung[aria-pressed=true] .more>span{padding-top:.4rem}
+.rung:not([aria-pressed=true]) b{color:var(--muted)}
+.grid .card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.grid .card:hover{transform:translateY(-4px);border-color:var(--tea);box-shadow:0 14px 30px -14px color-mix(in srgb,var(--tea) 50%,transparent);background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--amber) 15%,transparent),transparent 70%),var(--surface)}
+#exp>details[open]{border-left:4px solid var(--amber)}
+details[open]>summary{color:var(--tea)}
+.js .rv{opacity:0}.js .rv.in{opacity:1;animation:up .65s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+#impact .grid{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+/* domains */
+.dtabs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0 1.2rem}
+.dtab{text-align:left;padding:1.1rem 1.3rem;border:1px solid var(--line);background:var(--surface);border-radius:12px;transition:transform .2s,background .2s,border-color .2s}
+.dtab b{display:block;font:700 1.35rem 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.dtab span{color:var(--muted);font-size:.88rem}
+.dtab:hover{transform:translateY(-2px);border-color:var(--tea)}
+.dtab[aria-pressed=true]{background:var(--tea);border-color:var(--tea);color:var(--on)}
+.dtab[aria-pressed=true] span{color:inherit;opacity:.85}
+.dpanel{display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem 2rem}
+.sw{animation:up .45s cubic-bezier(.2,.7,.2,1)}
+.dstats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem 3rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.dstats b{display:block;font:700 2rem/1 'Bricolage Grotesque',sans-serif;color:var(--tea)}
+.dstats span{font-size:.85rem;color:var(--muted)}
+.dpanel .tags small{font-size:.88rem;padding:.25rem .7rem}
 /* fit + estimator */
 #fit .chips{margin:0 0 1rem}
 .need{display:grid;grid-template-columns:190px 1fr;gap:1rem;padding:.85rem 0;border-top:1px solid var(--line)}
@@ -100,25 +144,31 @@ label{font-size:.88rem;font-weight:600;display:grid;gap:.3rem}
 input,select,textarea{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,2rem);background:var(--ink);color:var(--bg);padding:.6rem 1.1rem;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:30}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}#vis b{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
-@media(max-width:800px){.two,.lab,.est{grid-template-columns:1fr}.need{grid-template-columns:1fr;gap:.2rem}#scen{flex-direction:row;overflow-x:auto}#scen button{white-space:nowrap}.row{grid-template-columns:6.5rem 1fr 2.6rem}.brand{display:none}}
+@media(max-width:800px){.two,.lab,.est,.hgrid,.dpanel{grid-template-columns:1fr}.need{grid-template-columns:1fr;gap:.2rem}#scen{flex-direction:row;overflow-x:auto}#scen button{white-space:nowrap}.row{grid-template-columns:6.5rem 1fr 2.6rem}.brand{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#top">Manas Pratim Rajkhowa</a>
-<nav aria-label="Sections"><a href="#profile">Profile</a><a href="#leadership">Leadership</a><a href="#fit">Role fit</a><a href="#impact">Impact</a><a href="#value">Value</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
-<button class="ic" id="theme" aria-label="Toggle dark mode">◐</button>
+<nav aria-label="Sections"><a href="#profile">Profile</a><a href="#domains">Domains</a><a href="#leadership">Leadership</a><a href="#fit">Role fit</a><a href="#impact">Impact</a><a href="#value">Value</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+<button class="ic" id="theme" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.7a6.3 6.3 0 0 0 0 12.6z" fill="currentColor"/></svg></button>
 </div><div id="prog"></div></header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap"><div class="hgrid"><div>
 <div class="status"><i></i>Open to leadership roles in India and abroad</div>
 <h1>Scaling delivery. Realising value. Building trusted partnerships.</h1>
 <p class="lead">Delivery Manager in Analytics Consulting and Digital Transformation. 18+ years leading analytics, cloud and digital programs for Fortune 100 and enterprise clients across Healthcare, BFSI and FinTech.</p>
 <div class="pills"><span>PMP®</span><span>PSM-I®</span><span>ITIL 4 Foundation</span><span>AWS Cloud Practitioner</span></div>
 <div class="cta"><a class="btn" href="#leadership">See how I lead</a><a class="btn alt" href="#contact">Connect about opportunities</a><a class="btn alt" href="Manas-Pratim-Rajkhowa-Resume.pdf" download>Download resume</a></div>
+</div>
+<aside class="card scope" aria-label="Career progression"><h3>Growth in scope, today back to 2008</h3>
+<ol class="lad" id="lad"></ol>
+<p class="note">Select a role to see the scope I held.</p></aside>
+</div>
 <div class="stats">
 <div><b data-to="120" data-p="$" data-s="M+">$120M+</b><span>Portfolio managed</span></div>
 <div><b data-to="25" data-s="+">25+</b><span>Programs delivered</span></div>
@@ -137,6 +187,13 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 </div>
 <div class="card"><h3>Leadership strengths</h3><ul>
 <li>End-to-end delivery ownership</li><li>Client relationships and executive engagement</li><li>Portfolio, PMO and operational governance</li><li>Budgeting, forecasting and resource strategy</li><li>Team building, mentoring and COE development</li><li>Business cases and benefits realization</li></ul></div>
+</div></section>
+
+<section id="domains"><div class="wrap">
+<h2>Domain depth in Healthcare and BFSI.</h2>
+<p class="lead">From 2007 to 2022 in healthcare IT at UnitedHealth Group (Optum), and now leading BFSI and financial services transformation at Capgemini. Choose a domain to see what I know and what I have delivered.</p>
+<div class="dtabs" id="dtabs"></div>
+<div class="card"><div class="dpanel" id="dpanel" aria-live="polite"></div></div>
 </div></section>
 
 <section id="leadership"><div class="wrap">
@@ -245,12 +302,12 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 <p style="margin-top:1.2rem;color:var(--muted)">Hyderabad, India · <a href="tel:+919181051822">+91 91810 51822</a> · <a href="mailto:rajkhowamanash@gmail.com">rajkhowamanash@gmail.com</a></p></div>
 <form class="card" id="f"><h3>Start a conversation</h3>
 <label>Your name and company<input name="who" autocomplete="organization" placeholder="Jane Doe, Acme Corp"></label>
-<label>Role you have in mind<select name="role"><option>Delivery Head / Director</option><option>Program or Portfolio Manager</option><option>Analytics Consulting Lead</option><option>Cloud or Digital Transformation Lead</option></select></label>
+<label>Role you have in mind<select name="role"><option>Delivery Head / Director</option><option>Senior Program Manager</option><option>Program Manager</option><option>Program or Portfolio Manager</option><option>Analytics Consulting Lead</option><option>Cloud or Digital Transformation Lead</option></select></label>
 <label>Message<textarea name="msg" rows="3" placeholder="Location, timeline, anything useful"></textarea></label>
 <button class="btn" type="submit">Draft email to Manas</button></form>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 Manas Pratim Rajkhowa. Delivery leadership, analytics consulting and digital transformation.</div></footer>
+<footer><div class="wrap foot"><span>© 2026 Manas Pratim Rajkhowa. Delivery leadership, analytics consulting and digital transformation.</span><span id="vis" hidden>Visitors: <b id="vc"></b></span></div></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -278,6 +335,42 @@ $$('.row',bars).forEach((r,j)=>{const f=$('.fill',r);f.style.width=c.m[j]+'%';f.
 $$('.sty',leg).forEach((e,j)=>e.classList.toggle('top',c.m[j]==mx))}
 requestAnimationFrame(()=>pick(0));
 
+/* Career ladder in the hero */
+const K=[['Business Analyst','2008 to 2012','Healthcare domain depth','Gap analyses, BRDs and process flows; built deep HIPAA, claims and clinical operations knowledge.'],
+['Team Lead','2012 to 2014','12 to 15 people','Led engineers and analysts across healthcare IT and process improvement; cut post-release defects by 20%.'],
+['Assistant Project Manager','2014 to 2016','$2M to $5M budgets','Ran multi-stream programs with RAID discipline, vendor reviews and VP-level governance.'],
+['Scrum Master','2016 to 2022','5+ squads, 500K+ members','Led a SAFe transformation on healthcare platforms: 35% better predictability and 40% fewer production defects.'],
+['Delivery Head','2022 to present','$120M+ and 350+ people','25+ concurrent programs across India, Europe and North America, delivered 98% on time.']].reverse(); /* listed oldest first, shown newest first */
+const lad=$('#lad');let ki=0,auto;
+K.forEach((k,i)=>{const li=document.createElement('li');
+li.innerHTML=`<button class="rung"><i class="dot"></i><span><span class="rt"><b>${k[0]}</b><span class="mx">${k[2]}</span></span><small>${k[1]}</small><span class="more"><span>${k[3]}</span></span></span></button>`;
+$('button',li).onclick=()=>{clearInterval(auto);show(i)};lad.append(li)});
+lad.closest('.scope').addEventListener('pointerenter',()=>clearInterval(auto));
+function show(i){ki=i;const l=$$('li',lad);l.forEach((li,j)=>{$('button',li).setAttribute('aria-pressed',j==i);li.classList.toggle('done',j<i)})}
+requestAnimationFrame(()=>requestAnimationFrame(()=>{show(0);if(!rm)auto=setInterval(()=>ki<4?show(ki+1):(show(0),clearInterval(auto)),2400)}));
+
+/* Domain explorer: Healthcare and BFSI */
+const DM=[
+{n:'Healthcare',s:'UnitedHealth Group (Optum), 2007 to 2022',st:[['500K+','members impacted by platforms I delivered'],['40%','fewer production defects'],['25%','efficiency gain in claims and member management']],
+k:['HIPAA compliance','Claims','Member management','Clinical operations','Healthcare data standards','Regulatory milestones'],
+d:['Delivered healthcare modernization programs on platforms impacting 500K+ members.','Led RPA and process automation that improved efficiency by 25% across claims and member management.','Cut production defects by 40% through release management and QA governance.','Aligned delivery with OKRs, regulatory milestones and HIPAA requirements across SAFe squads.']},
+{n:'BFSI',s:'Capgemini, 2022 to present',st:[['$120M+','portfolio managed'],['25+','concurrent programs'],['98%','on-time delivery']],
+k:['Financial services programs','Analytics and AI','Cloud transformation','Portfolio governance','Business cases and ROI','Vendor and contract review'],
+d:['Own delivery of a $120M+ portfolio across 25+ analytics, cloud and automation programs for BFSI and Financial Services clients.','Lead client relationships from conception to post-go-live sustainment with executive stakeholders.','Built Power BI KPI/OKR dashboards and steering committee reporting for portfolio control.','Led RFI/RFP evaluation, SOW development and vendor contract review with ROI analysis.']}];
+const dt=$('#dtabs'),dp=$('#dpanel');
+DM.forEach((m,i)=>{const b=document.createElement('button');b.className='dtab';b.innerHTML=`<b>${m.n}</b><span>${m.s}</span>`;b.onclick=()=>pickD(i);dt.append(b)});
+function pickD(i){const m=DM[i];$$('.dtab').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+dp.innerHTML=`<div class="dstats">${m.st.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><div><h4>What I know</h4><div class="tags">${m.k.map(x=>`<small>${x}</small>`).join('')}</div></div><div><h4>What I have delivered</h4><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+dp.classList.remove('sw');void dp.offsetWidth;dp.classList.add('sw')}
+pickD(0);
+
+/* Scroll reveal, hero spotlight, card glow */
+root.classList.add('js');
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.1});
+$$('section:not(.hero) h2,section:not(.hero) .lead,section:not(.hero) .card,#exp>details,#legend,#scen').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*80+'ms');rv.observe(el)});
+const hero=$('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',e.clientX-r.left+'px');hero.style.setProperty('--my',e.clientY-r.top+'px')});
+$$('.grid .card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+
 /* Count-up on first view */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
 const el=e.target,to=+el.dataset.to,p=el.dataset.p||'',s=el.dataset.s||'';if(rm){el.textContent=p+to+s;return}
@@ -295,6 +388,8 @@ function tabs(id,list,label,draw,cb){const h=$('#'+id),t=$('.tabs',h),o=$('.pane
 list.forEach(x=>{const b=document.createElement('button');b.className='chip';b.textContent=label(x);b.onclick=()=>{$$('.chip',t).forEach(c=>c.setAttribute('aria-pressed',c==b));o.innerHTML=draw(x);cb&&cb(x)};t.append(b)});$('.chip',t).click()}
 const L=[
 {n:'Delivery Head',v:'Delivery Head / Director',r:[['Owns delivery at scale','$120M+ portfolio across 25+ concurrent programs, 98% on-time at Capgemini.'],['Builds and scales teams','Teams of 150+ across India, Europe and North America; 350+ professionals mentored.'],['Keeps clients confident','Owns relationships from conception to post-go-live; 40% fewer escalations.']]},
+{n:'Senior Program Manager',v:'Senior Program Manager',r:[['Leads complex portfolios','$120M+ portfolio across 25+ concurrent analytics, cloud and automation programs for BFSI and Financial Services clients.'],['Influences executives and sponsors','Executive engagement, steering committee reporting and VP-level governance across multi-stream programs.'],['Raises the standard for others','350+ professionals mentored; PMO standards and delivery playbooks adopted by the practice COE.']]},
+{n:'Program Manager',v:'Program Manager',r:[['Delivers on time','98% on-time delivery across 25+ programs and 100+ projects.'],['Controls scope, budget and risk','Budgeting and forecasting, RAID logs, scope change control and programs with $2M to $5M budgets.'],['Coordinates across teams','Multi-stream initiatives spanning business, engineering and vendor teams, with clear KPI dashboards.']]},
 {n:'Portfolio & PMO',v:'Program or Portfolio Manager',r:[['Connects strategy to delivery','Lean Portfolio Management across four business units; 20% faster time-to-value.'],['Governs with data','Power BI KPI/OKR dashboards, PMO standards and steering committee reporting.'],['Predictable execution','35% better sprint predictability and 28% less carry-over within two PI cycles.']]},
 {n:'Analytics Consulting',v:'Analytics Consulting Lead',r:[['Turns analytics into value','$20M+ business value from AI, automation and cloud initiatives.'],['Speaks to executives','Presented AI, RPA/UiPath and intelligent automation insights to executive audiences.'],['Commercial discipline','Business cases, ROI analysis, RFI/RFP evaluation, SOWs and vendor contract review.']]},
 {n:'Transformation',v:'Cloud or Digital Transformation Lead',r:[['Modernizes at scale','50+ critical enterprise applications moved across AWS and GCP.'],['Cuts cost and risk','35% lower infrastructure cost and 25% less operational downtime.'],['Regulated-industry fluency','Healthcare, BFSI and FinTech delivery with HIPAA and enterprise compliance.']]}];
@@ -309,6 +404,13 @@ $('#a1').textContent='$'+(a*.35).toFixed(1)+'M';$('#a2').textContent=Math.round(
 /* Scroll progress and active nav */
 const secs=$$('main section'),links=$$('nav a');
 addEventListener('scroll',()=>{const h=root;$('#prog').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.hash=='#'+cur))},{passive:true});
+
+/* Visitor count: counts each browser once, hides itself if the service is unreachable */
+(async()=>{const u='https://abacus.jasoncameron.dev/',k='manasprajkhowa.github.io/visits';let seen;
+try{seen=localStorage.getItem('v')}catch(e){seen='1'}
+try{const r=await fetch(u+(seen?'get/':'hit/')+k);if(!r.ok)throw 0;const d=await r.json();
+$('#vc').textContent=Number(d.value).toLocaleString();$('#vis').hidden=false;
+if(!seen)try{localStorage.setItem('v','1')}catch(e){}}catch(e){}})();
 
 /* Contact */
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('rajkhowamanash@gmail.com');toast('Email address copied')}catch(e){toast('Copy failed. Use rajkhowamanash@gmail.com')}};
