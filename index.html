@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 
 <main id="top">
 <section class="hero"><div class="wrap">
-<div class="status"><i></i>Open to international leadership roles</div>
+<div class="status"><i></i>Open to leadership roles in India and abroad</div>
 <h1>Scaling delivery. Realising value. Building trusted partnerships.</h1>
 <p class="lead">Delivery Manager in Analytics Consulting and Digital Transformation. 18+ years leading analytics, cloud and digital programs for Fortune 100 and enterprise clients across Healthcare, BFSI and FinTech.</p>
 <div class="pills"><span>PMP®</span><span>PSM-I®</span><span>ITIL 4 Foundation</span><span>AWS Cloud Practitioner</span></div>
@@ -240,7 +240,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 
 <section id="contact"><div class="wrap two">
 <div><h2>Let’s build delivery that creates lasting value.</h2>
-<p class="lead">Open to international leadership opportunities in Delivery Management, Analytics Consulting, Program & Portfolio Management, and Cloud and Digital Transformation across Healthcare, BFSI and FinTech.</p>
+<p class="lead">Open to leadership opportunities in India and abroad, in Delivery Management, Analytics Consulting, Program & Portfolio Management, and Cloud and Digital Transformation across Healthcare, BFSI and FinTech.</p>
 <div class="cta"><a class="btn" href="https://www.linkedin.com/in/manasprajkhowa/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn alt" href="Manas-Pratim-Rajkhowa-Resume.pdf" download>Download resume</a><button class="btn alt" id="copy">Copy email</button></div>
 <p style="margin-top:1.2rem;color:var(--muted)">Hyderabad, India · <a href="tel:+919181051822">+91 91810 51822</a> · <a href="mailto:rajkhowamanash@gmail.com">rajkhowamanash@gmail.com</a></p></div>
 <form class="card" id="f"><h3>Start a conversation</h3>
@@ -291,7 +291,7 @@ let open=false;$('#tog').onclick=e=>{open=!open;$$('#exp details').forEach(d=>d.
 $$('#expertise .chip').forEach(c=>c.onclick=()=>{$$('#expertise .chip').forEach(x=>x.setAttribute('aria-pressed',x==c));const f=c.dataset.f;$$('.cap').forEach(k=>k.hidden=f!='all'&&k.dataset.c!=f)});
 
 /* Role-fit lens, 90-day plan, value estimator */
-function tabs(id,list,label,draw,cb){const t=$('.tabs','#'+id),o=$('.panel','#'+id);
+function tabs(id,list,label,draw,cb){const h=$('#'+id),t=$('.tabs',h),o=$('.panel',h);
 list.forEach(x=>{const b=document.createElement('button');b.className='chip';b.textContent=label(x);b.onclick=()=>{$$('.chip',t).forEach(c=>c.setAttribute('aria-pressed',c==b));o.innerHTML=draw(x);cb&&cb(x)};t.append(b)});$('.chip',t).click()}
 const L=[
 {n:'Delivery Head',v:'Delivery Head / Director',r:[['Owns delivery at scale','$120M+ portfolio across 25+ concurrent programs, 98% on-time at Capgemini.'],['Builds and scales teams','Teams of 150+ across India, Europe and North America; 350+ professionals mentored.'],['Keeps clients confident','Owns relationships from conception to post-go-live; 40% fewer escalations.']]},
